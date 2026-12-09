@@ -114,3 +114,8 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT
 - Generated Prompts: 4625
 - Last Updated: 2026-08-29
 <!-- END GENERATED REPOSITORY STATS -->
+
+
+## Local agent improvement
+
+See [local agent improvement workflow](docs/LOCAL-AGENT-IMPROVEMENT-20261209.md) for the scheduled, review-only session analysis and candidate skill drafts.
