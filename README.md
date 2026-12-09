@@ -34,6 +34,10 @@ The repository distinguishes source facts, user claims, analyst interpretations,
 
 Scores are decision-support tools, not guarantees. Revenue ranges are scenarios, not promises. Market conditions change. Users must perform independent financial, legal, technical, tax, security, privacy, and market due diligence.
 
+## Video production (local prototype)
+
+See [Video Studio](docs/VIDEO_STUDIO.md) for editable venture explainers, social clips and local video production. This tool is separate from the website runtime.
+
 ## Run locally
 
 ```bash
