@@ -3,3 +3,5 @@ mediapipe==0.10.21
 opencv-contrib-python<4.12
 numpy<2
 yt-dlp[default]==2026.12.6
+
+av==14.2.0
