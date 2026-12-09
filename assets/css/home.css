@@ -5,30 +5,6 @@
   position: relative;
   overflow: hidden;
 }
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 80% 60% at 20% 40%, hsl(162 72% 28% / 0.12) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 80% at 85% 20%, hsl(215 70% 45% / 0.08) 0%, transparent 55%),
-    radial-gradient(ellipse 50% 50% at 50% 90%, hsl(270 50% 50% / 0.06) 0%, transparent 60%);
-  pointer-events: none;
-  animation: heroBreathe 8s ease-in-out infinite;
-}
-@keyframes heroBreathe {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.6; }
-}
-
-/* Hero title gradient */
-.hero-gradient-title {
-  background: var(--accent-g);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
 /* Quick filter chips */
 .chip-row {
   display: flex;
@@ -330,4 +306,37 @@
     overflow-wrap: anywhere;
     line-height: 1.25;
   }
+}
+
+/* Apple-inspired homepage polish: task-first hierarchy, restrained motion. */
+.hero::before { content: none; }
+.hero-gradient-title {
+  background: none;
+  color: var(--accent-h);
+  -webkit-text-fill-color: currentColor;
+}
+.hero-main h1 {
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
+  line-height: 1.09;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+.hero-main .lede { line-height: 1.55; max-width: 62ch; }
+.hero-actions { gap: 0.65rem; }
+.hero-actions .button {
+  min-height: 44px;
+  white-space: normal;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease-out;
+}
+.hero-actions .button:hover { transform: none; box-shadow: none; }
+.hero-actions .button:active { transform: scale(0.98); }
+.spotlight-card, .worker-progress { background: var(--panel); }
+.spotlight-card::before { content: none; }
+.spotlight-card:hover { transform: none; box-shadow: var(--shadow); }
+.chip { transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease; }
+.chip:hover, .chip.active { transform: none; box-shadow: none; }
+.metric strong { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-actions .button:active { transform: none; }
 }

@@ -49,3 +49,8 @@ This repository explicitly reconciles multi-agent configuration across dedicated
 ## OMEGA missions
 
 For an OMEGA mission, read the active run's `research/audits/<RUN_ID>/CODEX_SPEC.md`, `CODEX_PLAN.md`, `CODEX_IMPLEMENT.md`, and `CODEX_LOG.md`. Keep the log and change ledger resumable, concise, and evidence-based.
+
+
+## Mandatory design review
+
+Before creating or reviewing visual work, read the pinned Apple Design skill at .claude/skills/apple-design/SKILL.md and docs/APPLE-DESIGN-STANDARD.md. Preserve accessibility, existing project evidence, privacy and release rules. Report only completed checks.

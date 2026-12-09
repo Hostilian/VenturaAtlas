@@ -119,3 +119,6 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT
 ## Local agent improvement
 
 See [local agent improvement workflow](docs/LOCAL-AGENT-IMPROVEMENT-20261209.md) for the scheduled, review-only session analysis and candidate skill drafts.
+
+
+Design reviews: [Apple-inspired design standard](docs/APPLE-DESIGN-STANDARD.md).
