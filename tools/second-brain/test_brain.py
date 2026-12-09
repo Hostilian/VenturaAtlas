@@ -59,5 +59,5 @@ class BrainTest(unittest.TestCase):
   finally:server.shutdown();server.server_close();thread.join()
  def test_mcp_schema(self):
   self.assertEqual(mcp_server.dispatch({"method":"initialize"})["protocolVersion"],"2024-11-05")
-  self.assertEqual({t["name"] for t in mcp_server.dispatch({"method":"tools/list"})["tools"]},{"search_brain","brain_graph","brain_status"})
+  self.assertEqual({t["name"] for t in mcp_server.dispatch({"method":"tools/list"})["tools"]},{"search_brain","brain_graph","brain_get","brain_status"})
 if __name__=="__main__":unittest.main()

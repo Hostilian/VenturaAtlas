@@ -1,13 +1,13 @@
 """Local command line for explicit operations; no automatic sending or publishing."""
 import argparse,json,os
 from pathlib import Path
-import brain,api
+import brain,api,knowledge
 
 def emit(x):print(json.dumps(x,ensure_ascii=True,indent=2))
 def main():
     a=argparse.ArgumentParser(description="Local Second Brain")
     s=a.add_subparsers(dest="cmd",required=True)
-    s.add_parser("sync");s.add_parser("status")
+    s.add_parser("sync");s.add_parser("status");s.add_parser("index-documents")
     q=s.add_parser("search");q.add_argument("query",nargs="?",default="");q.add_argument("--kind",default="");q.add_argument("--limit",type=int,default=50)
     g=s.add_parser("graph");g.add_argument("id")
     n=s.add_parser("note");n.add_argument("title");n.add_argument("--body-file",type=Path);n.add_argument("--id");n.add_argument("--kind",choices=["note","task"],default="note");n.add_argument("--due");n.add_argument("--status",choices=["open","done"],default="open")
@@ -20,6 +20,7 @@ def main():
     args=a.parse_args();c=brain.connect()
     try:
         if args.cmd=="sync":emit(brain.snapshot(c))
+        elif args.cmd=="index-documents":emit(knowledge.index_documents(c))
         elif args.cmd=="status":emit({"profile":brain.PROFILE["id"],"counts":brain.count(c)})
         elif args.cmd=="search":emit(brain.search(c,args.query,args.kind,args.limit))
         elif args.cmd=="graph":emit(brain.graph(c,args.id))

@@ -2,7 +2,7 @@
 import tkinter as tk
 from tkinter import ttk,messagebox,simpledialog,filedialog
 import math,sys
-import brain
+import brain,knowledge,search_index
 
 class App:
     def __init__(self,root,c,notify=True):
@@ -14,13 +14,13 @@ class App:
         ttk.Label(outer,text=brain.PROFILE["title"],style="Title.TLabel").pack(anchor="w")
         self.info=tk.StringVar();ttk.Label(outer,textvariable=self.info,style="Muted.TLabel").pack(anchor="w",pady=(3,14))
         bar=ttk.Frame(outer);bar.pack(fill="x",pady=(0,12))
-        for label,cb in [("Refresh source",self.refresh_source),("New note",lambda:self.edit("note")),("New task",lambda:self.edit("task")),("Edit selected",self.edit_selected),("Link nodes",self.link),("Backup",self.backup)]:
+        for label,cb in [("Refresh source",self.refresh_source),("Index docs",self.index_docs),("New note",lambda:self.edit("note")),("New task",lambda:self.edit("task")),("Edit selected",self.edit_selected),("Link nodes",self.link),("Backup",self.backup)]:
             ttk.Button(bar,text=label,command=cb).pack(side="left",padx=(0,5))
         split=ttk.Panedwindow(outer,orient="horizontal");split.pack(fill="both",expand=True)
         left=ttk.Frame(split,padding=(0,0,10,0));right=ttk.Frame(split,padding=(10,0,0,0));split.add(left,weight=2);split.add(right,weight=3)
         self.q=tk.StringVar();self.kind=tk.StringVar(value="all")
         entry=ttk.Entry(left,textvariable=self.q);entry.pack(fill="x");entry.bind("<KeyRelease>",lambda e:self.refresh())
-        ttk.Combobox(left,textvariable=self.kind,values=["all","note","task",brain.PROFILE["source_kind"],"category"],state="readonly").pack(fill="x",pady=6);self.kind.trace_add("write",lambda *a:self.refresh())
+        ttk.Combobox(left,textvariable=self.kind,values=["all","note","task",brain.PROFILE["source_kind"],"category","document","collection"],state="readonly").pack(fill="x",pady=6);self.kind.trace_add("write",lambda *a:self.refresh())
         self.tree=ttk.Treeview(left,columns=("kind","status"),show="tree headings",selectmode="browse")
         self.tree.heading("#0",text="Title");self.tree.heading("kind",text="Type");self.tree.heading("status",text="Status")
         self.tree.column("#0",width=230);self.tree.column("kind",width=85);self.tree.column("status",width=95)
@@ -29,14 +29,15 @@ class App:
         tabs=ttk.Notebook(right);tabs.pack(fill="both",expand=True)
         details=ttk.Frame(tabs,padding=10);graph_tab=ttk.Frame(tabs,padding=10);tabs.add(details,text="Details");tabs.add(graph_tab,text="Connections")
         self.details=tk.Text(details,wrap="word",relief="flat",padx=12,pady=12,font=("Segoe UI",11),background="#ffffff",foreground="#20282e");self.details.pack(fill="both",expand=True);self.details.configure(state="disabled")
-        ttk.Label(graph_tab,text="Selected node and up to 24 neighbors. Click a node to explore.",style="Muted.TLabel").pack(anchor="w")
+        ttk.Label(graph_tab,text="Selected node and up to 24 related nodes within two links. Click a node to explore.",style="Muted.TLabel").pack(anchor="w")
         self.canvas=tk.Canvas(graph_tab,background="#ffffff",highlightthickness=1,highlightbackground="#dce3e6");self.canvas.pack(fill="both",expand=True,pady=8);self.canvas.bind("<Configure>",lambda e:self.draw());self.canvas.bind("<Button-1>",self.graph_click)
         self.refresh();entry.focus_set()
         if notify:root.after(2000,self.check_reminders)
     def refresh(self):
         previous=self.selected
         self.tree.delete(*self.tree.get_children())
-        data=brain.search(self.c,self.q.get(),"" if self.kind.get()=="all" else self.kind.get(),500)
+        kind="" if self.kind.get()=="all" else self.kind.get()
+        data=search_index.ranked(self.c,self.q.get(),kind,100) if self.q.get().strip() else brain.search(self.c,"",kind,500)
         self.ids=[n["id"] for n in data]
         for n in data:self.tree.insert("","end",iid=n["id"],text=n["title"],values=(n["kind"],n["status"]))
         self.info.set("Local only | "+str(len(data))+" shown | "+", ".join(f"{k}: {v}" for k,v in sorted(brain.count(self.c).items())))
@@ -56,7 +57,7 @@ class App:
     def draw(self):
         cv=self.canvas;cv.delete("all");self.graph_items={}
         if not self.selected:return
-        try:g=brain.graph(self.c,self.selected,24)
+        try:g=knowledge.neighborhood(self.c,self.selected,depth=2,limit=25)
         except ValueError:return
         w=max(cv.winfo_width(),280);h=max(cv.winfo_height(),250);cx=w/2;cy=h/2
         ns=[n for n in g["nodes"] if n["id"]!=self.selected];pts={self.selected:(cx,cy)}
@@ -83,6 +84,10 @@ class App:
         try:
             result=brain.snapshot(self.c);self.refresh();messagebox.showinfo("Snapshot refreshed",f"{result['records']} records imported. Source unchanged.")
         except Exception as e:messagebox.showerror("Refresh failed",str(e))
+    def index_docs(self):
+        try:
+            result=knowledge.index_documents(self.c);self.refresh();messagebox.showinfo("Local documents",f"{result['documents']} indexed. No source changes.")
+        except Exception as e:messagebox.showerror("Index failed",str(e))
     def edit_selected(self):
         n=brain.get(self.c,self.selected) if self.selected else None
         if not n or n["source"]!="local":return messagebox.showinfo("Read-only","Imported source records are read-only. Create a linked local note instead.")

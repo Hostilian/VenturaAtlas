@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Local Second Brain</title><link rel="stylesheet" href="/app.css"></head>
+<body><main><header><div><p class="eyebrow">PRIVATE WORKSPACE · LOCAL ONLY</p><h1>Second Brain</h1></div><button id="lock" hidden>Lock</button></header>
+<section id="login"><h2>Unlock this device</h2><p>Enter the local owner token from the private application directory. It stays in this tab's memory and is cleared on lock.</p><form id="unlock"><label for="token">Owner token</label><input id="token" type="password" autocomplete="off" required><button>Unlock</button></form></section>
+<p id="message" role="status" aria-live="polite"></p>
+<section id="workspace" hidden><div class="summary" id="counts"></div><div class="tools"><form id="query"><label for="q">Search your knowledge</label><div class="line"><input id="q" type="search" placeholder="Search notes, tasks, documents…"><button>Search</button></div></form><button id="new">New note</button></div>
+<div class="layout"><section><h2>Results</h2><div id="results"></div></section><section id="detail"><h2>Selected record</h2><p>Select a result to inspect it.</p><div id="record"></div><div id="graph"></div></section></div>
+<form id="editor" hidden><h2>New local note</h2><label for="title">Title</label><input id="title" maxlength="300" required><label for="body">Note</label><textarea id="body" rows="6" maxlength="20000"></textarea><div class="line"><button>Save locally</button><button type="button" id="cancel">Cancel</button></div></form></section>
+<footer>No external connections. Source records are read-only; local notes are separate.</footer></main><script src="/app.js" defer></script></body></html>
