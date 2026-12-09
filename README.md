@@ -122,3 +122,8 @@ See [local agent improvement workflow](docs/LOCAL-AGENT-IMPROVEMENT-20261209.md)
 
 
 Design reviews: [Apple-inspired design standard](docs/APPLE-DESIGN-STANDARD.md).
+
+
+## Local Second Brain
+
+[Native desktop app, local SQLite, knowledge graph, scoped API and privacy rules](docs/LOCAL-SECOND-BRAIN.md). Runtime data and tokens remain outside Git.
