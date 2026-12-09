@@ -1,5 +1,5 @@
 """Offline homepage browser checks; no external requests or private data."""
-import functools, http.server, threading
+import functools, http.server, threading, os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
@@ -12,7 +12,9 @@ def main():
     url=f"http://127.0.0.1:{server.server_port}/"
     try:
         with sync_playwright() as p:
-            with p.chromium.launch(channel="msedge",headless=True) as browser:
+            browser_path=os.environ.get("DESIGN_TEST_BROWSER")
+            options={"executable_path":browser_path} if browser_path else {}
+            with p.chromium.launch(headless=True,**options) as browser:
                 for width,height in [(1440,900),(390,844)]:
                     page=browser.new_page(viewport={"width":width,"height":height},reduced_motion="reduce")
                     page.route("**/*",lambda route:route.continue_() if route.request.url.startswith(url) else route.abort())
@@ -29,8 +31,8 @@ def main():
                     assert page.locator("html").get_attribute("data-theme")=="dark"
                     assert page.locator("#heroTitle").is_visible()
                     if width==390:
-                        page.locator("#navToggle").click()
-                        assert page.locator("#navToggle").get_attribute("aria-expanded")=="true"
+                        page.locator("#mobileNavToggle").click()
+                        assert page.locator("#mobileNavToggle").get_attribute("aria-expanded")=="true"
                     page.close()
                     print(f"PASS {width}x{height}: layout, targets, reduced motion, theme"+(", nav" if width==390 else ""))
     finally: server.shutdown();server.server_close()
