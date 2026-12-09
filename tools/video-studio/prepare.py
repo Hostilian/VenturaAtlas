@@ -9,7 +9,9 @@ def main():
     a.add_argument("--title",default="EDIT THIS TITLE")
     a.add_argument("--model",default="base")
     a.add_argument("--matte",action="store_true")
+    a.add_argument("--overwrite",action="store_true",help="Replace the existing local project only when explicitly selected")
     args=a.parse_args()
+    if (P/"project.json").exists() and not args.overwrite: raise FileExistsError("Local project exists; back it up or explicitly select --overwrite.")
     media=P/"public"/"media"; media.mkdir(parents=True,exist_ok=True)
     source=media/"source.mp4"
     if source.resolve()==args.input.resolve(): raise ValueError("Choose original input, not generated source.")
